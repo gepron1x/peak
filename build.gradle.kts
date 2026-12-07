@@ -1,7 +1,15 @@
 plugins {
 	java
+	checkstyle
 	id("org.springframework.boot") version "4.1.2"
 	id("io.spring.dependency-management") version "1.1.7"
+}
+
+checkstyle {
+    toolVersion = "12.3.0"
+    isIgnoreFailures = false
+    maxErrors = 0
+    maxWarnings = Int.MAX_VALUE
 }
 
 group = "org.gepron1x"
