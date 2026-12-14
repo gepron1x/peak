@@ -58,16 +58,20 @@ tasks.test {
     }
 }
 
-tasks.register<Test>("demoFailingTest") {
-    description = "Runs the defect demonstration test"
-    group = "verification"
-    dependsOn(tasks.testClasses)
-
-    testClassesDirs = sourceSets.test.get().output.classesDirs
-    classpath = sourceSets.test.get().runtimeClasspath
-    javaLauncher.set(tasks.test.flatMap { it.javaLauncher })
-
-    useJUnitPlatform {
-        includeTags("demo")
-    }
+/**
+ * Статический анализ SQL-файлов (sqlfluff, диалект PostgreSQL).
+ * Установка: pip install -r scripts/requirements-sqlfluff.txt
+ * Путь к sqlfluff можно задать через -Psqlfluff=... или переменную окружения SQLFLUFF.
+ */
+tasks.register<Exec>("sqlLint") {
+	group = "verification"
+	description = "Проверяет SQL-файлы линтером sqlfluff"
+	val sqlfluffExecutable = providers.gradleProperty("sqlfluff")
+		.orElse(providers.environmentVariable("SQLFLUFF"))
+		.getOrElse("sqlfluff")
+	executable = sqlfluffExecutable
+	args("lint", "src/main/resources/db/migration")
+	if (layout.projectDirectory.dir("database/schema").asFile.isDirectory) {
+		args("database/schema")
+	}
 }
