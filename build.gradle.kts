@@ -52,6 +52,22 @@ dependencies {
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-tasks.withType<Test> {
-	useJUnitPlatform()
+tasks.test {
+    useJUnitPlatform {
+        excludeTags("demo")
+    }
+}
+
+tasks.register<Test>("demoFailingTest") {
+    description = "Runs the defect demonstration test"
+    group = "verification"
+    dependsOn(tasks.testClasses)
+
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    javaLauncher.set(tasks.test.flatMap { it.javaLauncher })
+
+    useJUnitPlatform {
+        includeTags("demo")
+    }
 }
