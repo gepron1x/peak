@@ -21,6 +21,15 @@ public class MountainService {
     }
 
     @Transactional(readOnly = true)
+    public List<Mountain> searchByName(String query) {
+        String name = query.strip();
+        if (name.isEmpty()) {
+            return findAll();
+        }
+        return mountains.findByNameContainingIgnoreCaseOrderByNameAscIdAsc(name);
+    }
+
+    @Transactional(readOnly = true)
     public Mountain get(Long id) {
         return mountains.findById(id)
                 .orElseThrow(() -> new BusinessException("Гора не найдена"));

@@ -1,7 +1,15 @@
 plugins {
 	java
+	checkstyle
 	id("org.springframework.boot") version "4.1.2"
 	id("io.spring.dependency-management") version "1.1.7"
+}
+
+checkstyle {
+    toolVersion = "12.3.0"
+    isIgnoreFailures = false
+    maxErrors = 0
+    maxWarnings = Int.MAX_VALUE
 }
 
 group = "org.gepron1x"
@@ -44,6 +52,22 @@ dependencies {
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-tasks.withType<Test> {
-	useJUnitPlatform()
+tasks.test {
+    useJUnitPlatform {
+        excludeTags("demo")
+    }
+}
+
+tasks.register<Test>("demoFailingTest") {
+    description = "Runs the defect demonstration test"
+    group = "verification"
+    dependsOn(tasks.testClasses)
+
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    javaLauncher.set(tasks.test.flatMap { it.javaLauncher })
+
+    useJUnitPlatform {
+        includeTags("demo")
+    }
 }

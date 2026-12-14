@@ -16,6 +16,14 @@
 
     <div class="row g-4">
         <div class="col-lg-7">
+            <form class="mb-3" th:action="@{/mountains}" method="get" role="search">
+                <label class="form-label" for="mountain-query">Поиск по названию вершины</label>
+                <div class="input-group">
+                    <input type="search" class="form-control" id="mountain-query" name="q" th:value="${query}">
+                    <button class="btn btn-dark" type="submit">Найти</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/mountains}">Сбросить</a>
+                </div>
+            </form>
             <div class="card shadow-sm">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">

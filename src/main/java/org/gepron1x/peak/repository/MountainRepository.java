@@ -8,6 +8,8 @@ public interface MountainRepository extends JpaRepository<Mountain, Long> {
 
     List<Mountain> findAllByOrderByNameAscIdAsc();
 
+    List<Mountain> findByNameContainingIgnoreCaseOrderByNameAscIdAsc(String name);
+
     boolean existsByNameIgnoreCaseAndCountryIgnoreCaseAndRegionIgnoreCase(
             String name, String country, String region);
 

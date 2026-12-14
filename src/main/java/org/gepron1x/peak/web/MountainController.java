@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -26,8 +27,8 @@ public class MountainController {
     private final AscentService ascentService;
 
     @GetMapping
-    public String list(Model model) {
-        populateList(model);
+    public String list(@RequestParam(name = "q", defaultValue = "") String query, Model model) {
+        populateList(model, query);
         return "mountains/list";
     }
 
@@ -47,7 +48,7 @@ public class MountainController {
                 binding.reject("business", ex.getMessage());
             }
         }
-        populateList(model);
+        populateList(model, "");
         return "mountains/list";
     }
 
@@ -105,8 +106,9 @@ public class MountainController {
         return "mountains/edit";
     }
 
-    private void populateList(Model model) {
-        model.addAttribute("mountains", mountainService.findAll());
+    private void populateList(Model model, String query) {
+        model.addAttribute("query", query);
+        model.addAttribute("mountains", mountainService.searchByName(query));
         if (!model.containsAttribute("form")) {
             model.addAttribute("form", new MountainForm());
         }

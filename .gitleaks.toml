@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "peak-hardcoded-password"
+description = "Password literal in project configuration"
+regex = '''(?im)^\s*(?:APP_PASSWORD|DB_PASSWORD|password)\s*[:=]\s*["']([^"'\r\n]+)["']'''
+secretGroup = 1
