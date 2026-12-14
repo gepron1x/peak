@@ -54,7 +54,7 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform {
-        excludeTags("demo")
+        includeTags("demo")
     }
 }
 
