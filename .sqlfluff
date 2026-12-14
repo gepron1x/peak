@@ -1,0 +1,11 @@
+[sqlfluff]
+dialect = postgres
+templater = raw
+
+# Оформление проверяется, но не блокирует сборку: применённые миграции нельзя
+# переформатировать без изменения контрольных сумм Flyway.
+warnings = LT01,LT02,LT03,LT04,LT05,LT06,LT07,LT08,LT09,LT10,LT11,LT12,LT13
+
+[sqlfluff:rules:references.keywords]
+# name — имя столбца из исходной схемы V1__init.sql
+ignore_words = name
