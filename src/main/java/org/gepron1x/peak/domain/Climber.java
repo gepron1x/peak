@@ -33,6 +33,9 @@ public class Climber {
     @Column(nullable = false, length = 30)
     private String phone;
 
+    @Column(length = 254)
+    private String email;
+
     @Column(nullable = false, length = 300)
     private String address;
 

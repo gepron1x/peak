@@ -27,6 +27,12 @@ public class ClimberService {
     @Transactional
     public Climber create(String lastName, String firstName, String middleName,
                           String phone, String address) {
+        return create(lastName, firstName, middleName, phone, address, null);
+    }
+
+    @Transactional
+    public Climber create(String lastName, String firstName, String middleName,
+                          String phone, String address, String email) {
         String climberLastName = trim(lastName);
         String climberFirstName = trim(firstName);
         String climberMiddleName = trim(middleName);
@@ -52,6 +58,8 @@ public class ClimberService {
         climber.setFirstName(climberFirstName);
         climber.setMiddleName(climberMiddleName);
         climber.setPhone(climberPhone);
+        String climberEmail = trim(email);
+        climber.setEmail(climberEmail.isEmpty() ? null : climberEmail);
         climber.setAddress(climberAddress);
         return climbers.save(climber);
     }

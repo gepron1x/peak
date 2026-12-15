@@ -98,6 +98,48 @@ APP_SEED_DEMO_DATA=true
 `AcceptanceScenarioTest` проверяет бизнес-правила и расчеты отчетов на наборе, аналогичном
 контрольному набору ТЗ. Тесты используют H2 в памяти и не требуют PostgreSQL.
 
+## SQL-линтер
+
+Статический анализ SQL-файлов выполняется линтером
+[sqlfluff](https://sqlfluff.com/) с диалектом PostgreSQL. Проверяются миграции Flyway
+и, если существует, каталог `database/schema` с дампом актуальной схемы.
+
+Установка (Python 3.9+):
+
+```bash
+pip install -r scripts/requirements-sqlfluff.txt
+```
+
+Запуск:
+
+```bash
+./gradlew sqlLint
+```
+
+или
+
+```bash
+./scripts/sql-lint.sh
+```
+
+Если sqlfluff установлен в отдельное окружение, путь можно передать явно:
+
+```bash
+./gradlew sqlLint -Psqlfluff=/path/to/sqlfluff
+SQLFLUFF=/path/to/sqlfluff ./scripts/sql-lint.sh
+```
+
+Ошибки синтаксиса и нарушения правил корректности останавливают сборку. Замечания по
+оформлению выводятся предупреждениями: применённые миграции нельзя переформатировать
+без изменения контрольных сумм Flyway.
+
+В TeamCity шаг проверки SQL (для всех веток) вызывает:
+
+```bash
+pip install -r scripts/requirements-sqlfluff.txt
+./gradlew sqlLint
+```
+
 ## Сброс базы
 
 ```bash

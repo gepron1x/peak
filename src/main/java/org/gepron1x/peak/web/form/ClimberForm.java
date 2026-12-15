@@ -1,5 +1,6 @@
 package org.gepron1x.peak.web.form;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -27,6 +28,10 @@ public class ClimberForm {
     @Pattern(regexp = "^(?=.*\\d)[+]?[0-9()\\-\\s]{5,30}$",
             message = "Укажите корректный номер телефона (цифры, +, -, скобки)")
     private String phone;
+
+    @Email(message = "Укажите корректный email")
+    @Size(max = 254, message = "Email не должен превышать 254 символа")
+    private String email;
 
     @NotBlank(message = "Укажите адрес")
     @Size(max = 300, message = "Адрес не должен превышать 300 символов")

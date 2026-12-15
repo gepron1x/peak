@@ -24,6 +24,7 @@
                             <th>Имя</th>
                             <th>Отчество</th>
                             <th>Телефон</th>
+                            <th>Email</th>
                             <th>Адрес</th>
                         </tr>
                         </thead>
@@ -34,10 +35,11 @@
                             <td th:text="${c.firstName}">Имя</td>
                             <td th:text="${c.middleName}">Отчество</td>
                             <td class="text-nowrap" th:text="${c.phone}">+7 (900) 000-00-00</td>
+                            <td th:text="${c.email}">climber@example.org</td>
                             <td th:text="${c.address}">Адрес</td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(climbers)}">
-                            <td colspan="6" class="text-center text-muted py-4">Записей не найдено</td>
+                            <td colspan="7" class="text-center text-muted py-4">Записей не найдено</td>
                         </tr>
                         </tbody>
                     </table>
@@ -83,6 +85,13 @@
                                        th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid' : ''">
                                 <div class="invalid-feedback" th:errors="*{phone}">Ошибка</div>
                             </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" class="form-control" th:field="*{email}"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback" th:errors="*{email}">Ошибка</div>
                         </div>
 
                         <div class="mb-3">
