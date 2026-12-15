@@ -58,6 +58,20 @@ tasks.test {
     }
 }
 
+tasks.register<Test>("demoFailingTest") {
+    description = "Runs the defect demonstration test"
+    group = "verification"
+    dependsOn(tasks.testClasses)
+
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    javaLauncher.set(tasks.test.flatMap { it.javaLauncher })
+
+    useJUnitPlatform {
+        includeTags("demo")
+    }
+}
+
 /**
  * Статический анализ SQL-файлов (sqlfluff, диалект PostgreSQL).
  * Установка: pip install -r scripts/requirements-sqlfluff.txt
