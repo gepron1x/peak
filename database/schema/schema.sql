@@ -46,7 +46,7 @@ CREATE TABLE public.ascent (
     mountain_id bigint NOT NULL,
     start_time timestamp without time zone NOT NULL,
     end_time timestamp without time zone,
-    CONSTRAINT chk_ascent_end_not_before_start CHECK (((end_time IS null) OR (end_time >= start_time)))
+    CONSTRAINT chk_ascent_end_not_before_start CHECK (((end_time IS NULL) OR (end_time >= start_time)))
 );
 
 
@@ -75,7 +75,8 @@ CREATE TABLE public.climber (
     last_name character varying(100) NOT NULL,
     middle_name character varying(100) NOT NULL,
     phone character varying(30) NOT NULL,
-    email character varying(254)
+    email character varying(254),
+    emergency_phone character varying(30)
 );
 
 
@@ -218,3 +219,5 @@ ALTER TABLE ONLY public.participation
 --
 -- PostgreSQL database dump complete
 --
+
+
