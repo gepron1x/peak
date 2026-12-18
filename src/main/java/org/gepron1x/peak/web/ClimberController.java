@@ -35,7 +35,7 @@ public class ClimberController {
         if (!binding.hasErrors()) {
             try {
                 climberService.create(form.getLastName(), form.getFirstName(), form.getMiddleName(),
-                        form.getPhone(), form.getAddress());
+                        form.getPhone(), form.getAddress(), form.getEmail());
                 redirectAttributes.addFlashAttribute("success",
                         "Альпинист «" + form.getLastName().trim() + " "
                                 + form.getFirstName().trim() + " "
