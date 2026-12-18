@@ -46,7 +46,7 @@ CREATE TABLE public.ascent (
     mountain_id bigint NOT NULL,
     start_time timestamp without time zone NOT NULL,
     end_time timestamp without time zone,
-    CONSTRAINT chk_ascent_end_not_before_start CHECK (((end_time IS NULL) OR (end_time >= start_time)))
+    CONSTRAINT chk_ascent_end_not_before_start CHECK (((end_time IS null) OR (end_time >= start_time)))
 );
 
 
